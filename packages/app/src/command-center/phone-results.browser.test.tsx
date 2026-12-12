@@ -16,6 +16,13 @@ const FRAME: CommandCenterResultsFrame = {
   list: { ListFooterComponent: <View /> },
 };
 const SCREEN = { height: 600, width: 390 };
+const LIST_METRICS = {
+  singleLineRow: 40,
+  twoLineRow: 60,
+  threeLineRow: 80,
+  sectionTitle: 20,
+  sectionDivider: 10,
+};
 const ignore = () => {};
 const UNDER_THE_BAR: CommandCenterResultsFrame = { ...FRAME, nearEndClearance: 80 };
 const viewportLengths: number[] = [];
@@ -43,7 +50,7 @@ function rowsFor(titles: readonly string[]): readonly CommandCenterListRow[] {
         })),
       },
     ],
-    { singleLineRow: 40, twoLineRow: 60, threeLineRow: 80, sectionTitle: 20, sectionDivider: 10 },
+    LIST_METRICS,
     "bottom-up",
   ).rows;
 }
@@ -72,6 +79,7 @@ function Results({
       <CommandCenterPhoneResults
         listRef={ignore}
         rows={rows}
+        listMetrics={LIST_METRICS}
         renderRow={renderRow}
         empty={empty}
         footer={footer}

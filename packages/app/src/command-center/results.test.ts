@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CommandCenterContribution } from "./contributions";
-import { COMMAND_CENTER_LIST_METRICS } from "./list-metrics";
+import { getCommandCenterListMetrics } from "./list-metrics";
 import {
   buildContributionSections,
   findArchivedAgentsEndOffset,
@@ -142,7 +142,7 @@ function sectionResultIds(sections: ReturnType<typeof buildContributionSections>
   return ids;
 }
 
-const metrics = COMMAND_CENTER_LIST_METRICS.desktop;
+const metrics = getCommandCenterListMetrics(14, false);
 
 describe("Command Center result projection", () => {
   it("query-gates model choices and creates one flat row index", () => {
@@ -858,11 +858,9 @@ describe("findArchivedAgentsEndOffset", () => {
           results: [workspaceRow],
         },
       ],
-      COMMAND_CENTER_LIST_METRICS.desktop,
+      metrics,
     );
-    const expected =
-      COMMAND_CENTER_LIST_METRICS.desktop.sectionTitle +
-      COMMAND_CENTER_LIST_METRICS.desktop.twoLineRow;
+    const expected = metrics.sectionTitle + metrics.twoLineRow;
     expect(findArchivedAgentsEndOffset(projected.rows, projected.offsets)).toBe(expected);
   });
 
@@ -877,7 +875,7 @@ describe("findArchivedAgentsEndOffset", () => {
           results: [agentRow],
         },
       ],
-      COMMAND_CENTER_LIST_METRICS.desktop,
+      metrics,
     );
     expect(findArchivedAgentsEndOffset(projected.rows, projected.offsets)).toBeNull();
   });

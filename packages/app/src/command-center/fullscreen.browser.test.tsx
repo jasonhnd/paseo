@@ -418,6 +418,7 @@ describe("CommandCenterFullscreen layout and inverted search", () => {
         <CommandCenterPhoneResults
           listRef={NOOP}
           rows={sampleRows}
+          listMetrics={LIST_METRICS}
           renderRow={renderLegacyRow}
           empty={null}
           frame={LEGACY_FRAME}

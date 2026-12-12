@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { iconSizeFor, type ControlSizing } from "@/components/ui/control-geometry";
 import {
+  scaleSidebarLayout,
+  scaleSidebarMetric,
+  sidebarScale,
   leadingLineGap,
   sectionBodyLead,
   sectionBodyTail,
@@ -106,5 +109,21 @@ describe("sidebar section spacing", () => {
         at(SIDEBAR_SECTION_TITLE_PADDING_TOP, sizing);
       expect(glyphToTitle).toBe(SECTION_TO_TITLE[sizing]);
     }
+  });
+});
+
+describe("sidebar rows scale with the interface size", () => {
+  it("keeps the default dimensions and rounds larger dimensions", () => {
+    expect(sidebarScale(14)).toBe(1);
+    expect(sidebarScale(10)).toBe(1);
+    expect(sidebarScale(21)).toBe(1.5);
+    expect(scaleSidebarLayout({ xs: 44, md: 36 }, sidebarScale(14))).toEqual({ xs: 44, md: 36 });
+    expect(scaleSidebarLayout({ xs: 44, md: 36 }, sidebarScale(21))).toEqual({ xs: 66, md: 54 });
+    expect(
+      [36, 30, 24, 32, 20, 16, 13].map((n) => scaleSidebarMetric(n, sidebarScale(14))),
+    ).toEqual([36, 30, 24, 32, 20, 16, 13]);
+    expect(
+      [36, 30, 24, 32, 20, 16, 13].map((n) => scaleSidebarMetric(n, sidebarScale(21))),
+    ).toEqual([54, 45, 36, 48, 30, 24, 20]);
   });
 });
